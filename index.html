@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KT Vlogs & AI — Automation, AI Systems & 60s Live Demos</title>
+  <meta name="description" content="Kaoshal Thakur (KT Vlogs & AI) — Practical AI automations, WhatsApp lead bots, and AI Sikhna daily creator systems." />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #12141c;
+      --surface-2: #181b26;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f4f5f7;
+      --muted: #9aa3b2;
+      --red: #e11d48;
+      --cyan: #22d3ee;
+      --lime: #a3e635;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 20px 18px 64px; }
+
+    /* Nav */
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 18px;
+      background: rgba(18, 20, 28, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      position: sticky; top: 12px; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.4px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px var(--red); }
+    .nav-cta {
+      background: var(--red); color: #fff; font-weight: 700; font-size: 0.86rem;
+      padding: 9px 15px; border-radius: 10px; transition: transform .15s ease;
+    }
+    .nav-cta:hover { transform: translateY(-1px); }
+
+    /* Hero */
+    .hero { padding: 52px 0 34px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(225, 29, 72, 0.14); color: #fda4af;
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.5px; text-transform: uppercase;
+    }
+    h1 {
+      margin-top: 18px;
+      font-size: clamp(2.1rem, 6vw, 3.6rem);
+      font-weight: 900; line-height: 1.06; letter-spacing: -0.02em;
+    }
+    h1 span { color: var(--red); }
+    .lead {
+      margin-top: 16px; color: var(--muted); font-size: 1.06rem; max-width: 640px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 20px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; border: 1px solid transparent; transition: all .16s ease;
+    }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* Metrics strip */
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin: 28px 0 44px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px;
+    }
+    .stat strong { display: block; font-size: 1.65rem; font-weight: 900; color: #fff; }
+    .stat span { color: var(--muted); font-size: 0.85rem; }
+
+    /* Section Headings */
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+    .sec-head h2 { font-size: 1.45rem; font-weight: 800; }
+    .sec-head span { font-size: 0.82rem; color: var(--cyan); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
+
+    /* Cards Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-bottom: 44px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+    .card:hover { border-color: rgba(34, 211, 238, 0.45); transform: translateY(-2px); }
+    .tag {
+      align-self: flex-start; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.5px;
+      padding: 4px 10px; border-radius: 8px;
+      background: rgba(34, 211, 238, 0.12); color: var(--cyan);
+    }
+    .card h3 { font-size: 1.15rem; font-weight: 800; }
+    .card p { color: var(--muted); font-size: 0.92rem; flex: 1; }
+    .result-pill {
+      font-size: 0.82rem; font-weight: 700; color: var(--lime);
+      background: rgba(163, 230, 53, 0.08); border: 1px solid rgba(163, 230, 53, 0.25);
+      padding: 8px 11px; border-radius: 10px;
+    }
+    .card-link { font-size: 0.88rem; font-weight: 700; color: #fff; display: inline-flex; align-items: center; gap: 6px; }
+    .card-link:hover { color: var(--cyan); }
+
+    /* Demo Builder Box */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(225,29,72,0.14), rgba(34,211,238,0.1));
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 22px; padding: 28px 24px;
+    }
+    .cta-box h2 { font-size: 1.55rem; font-weight: 900; margin-bottom: 8px; }
+    .cta-box p { color: var(--muted); margin-bottom: 20px; max-width: 620px; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    input, select {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 11px;
+      padding: 12px 14px; font-size: 0.94rem; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--cyan); }
+    .output-msg {
+      display: none; margin-top: 14px; padding: 14px; border-radius: 12px;
+      background: rgba(11, 12, 16, 0.85); border: 1px solid rgba(163, 230, 53, 0.4);
+      font-size: 0.9rem; color: #ecfccb;
+    }
+    .output-msg.show { display: block; }
+
+    /* Social Bar */
+    .socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .soc {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 9px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 700;
+    }
+    .soc:hover { border-color: var(--red); }
+
+    footer { margin-top: 44px; text-align: center; color: var(--muted); font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="dot"></span> KT VLOGS &amp; AI</div>
+      <a class="nav-cta" href="#demo">Free 60s Demo</a>
+    </header>
+
+    <section class="hero">
+      <div class="badge">AI Sikhna • Live Demo Portfolio</div>
+      <h1>See Your Business <span>AI Bot</span> Working Before You Pay.</h1>
+      <p class="lead">
+        Main hoon <strong>Kaoshal Thakur (KT Vlogs &amp; AI)</strong>. Local businesses, creators, aur agencies ke liye WhatsApp/Instagram auto-reply bots, AI data workflows, aur viral short-form content pipelines banata hoon.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#demo">Get a Free 60-Sec Demo</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/still_rodixzz/" target="_blank" rel="noopener">DM @still_rodixzz</a>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <strong>60 Sec</strong>
+        <span>Working prototype demo before closing</span>
+      </div>
+      <div class="stat">
+        <strong>24/7 AI</strong>
+        <span>Instant lead reply on WhatsApp &amp; IG</span>
+      </div>
+      <div class="stat">
+        <strong>3 Platforms</strong>
+        <span>Auto-synced Reels (YT • FB • IG)</span>
+      </div>
+    </section>
+
+    <div class="sec-head">
+      <h2>Live Systems Built</h2>
+      <span>3 Featured Workflows</span>
+    </div>
+
+    <section class="grid">
+      <article class="card">
+        <span class="tag">01 • CLIENT ENGINE</span>
+        <h3>WhatsApp &amp; Clinic Appointment Bot</h3>
+        <p>Problem: Local clinics aur real estate leads missed calls aur late replies se loose hote the. Solution: Instant WhatsApp FAQ + slot booking demo.</p>
+        <div class="result-pill">Result: Instant 24/7 response • Zero missed inquiries</div>
+        <a class="card-link" href="https://youtube.com/shorts/JinmfIHP7_s" target="_blank" rel="noopener">Watch Day 4 Breakdown →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">02 • CONTENT PIPELINE</span>
+        <h3>9:16 Multi-Platform AI Reel Studio</h3>
+        <p>Problem: Daily Hinglish Shorts aur Reels edit, caption aur teeno platforms par publish karne mein 3+ ghante lagte the. Solution: End-to-end automated studio.</p>
+        <div class="result-pill">Result: 9:16 + AI B-Roll + YT/FB/IG ready in minutes</div>
+        <a class="card-link" href="https://www.instagram.com/reel/Dgd8kEHCQ7U/" target="_blank" rel="noopener">Watch Live on Instagram →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">03 • PRODUCTIVITY AI</span>
+        <h3>Screenshot-to-Sheet AI Organizer</h3>
+        <p>Problem: Phone mein hazaaron bills, notes aur receipts pade rehte the. Solution: Gemini Vision + n8n workflow jo har screenshot 2 sec mein Sheet mein likhe.</p>
+        <div class="result-pill">Result: 100% searchable notes at ₹0 API start cost</div>
+        <a class="card-link" href="#demo">Request This Setup →</a>
+      </article>
+    </section>
+
+    <section id="demo" class="cta-box">
+      <h2>Apne Business Ke Liye 60-Sec Free Demo Chahiye?</h2>
+      <p>Neeche apna business type daalo — turant ready DM message ban jayega jo aap @still_rodixzz par bhej sakte ho.</p>
+      <div class="form-row">
+        <input id="bizName" type="text" placeholder="Your Business / Clinic / Shop Name" />
+        <select id="bizGoal">
+          <option value="WhatsApp Auto-Reply & Booking Bot">WhatsApp Auto-Reply &amp; Booking Bot</option>
+          <option value="Instagram DM Keyword Automation">Instagram DM Keyword Automation</option>
+          <option value="Screenshot / Bill to Google Sheet AI">Screenshot / Bill to Google Sheet AI</option>
+          <option value="AI Reels & Shorts Content System">AI Reels &amp; Shorts Content System</option>
+        </select>
+      </div>
+      <div class="hero-actions" style="margin-top: 6px;">
+        <button class="btn btn-primary" type="button" onclick="buildPitch()">Generate &amp; Copy DM Request</button>
+        <a class="btn btn-ghost" href="https://www.instagram.com/still_rodixzz/" target="_blank" rel="noopener">Open @still_rodixzz Instagram</a>
+      </div>
+      <div id="pitchOut" class="output-msg"></div>
+
+      <div class="socials">
+        <a class="soc" href="https://www.youtube.com/channel/UCP7BMXXY8_JlYLuFcyVIY3g" target="_blank" rel="noopener">YouTube: KT Vlogs</a>
+        <a class="soc" href="https://facebook.com/ktvlogsai" target="_blank" rel="noopener">Facebook: KT Vlogs &amp; AI</a>
+        <a class="soc" href="https://www.instagram.com/still_rodixzz/" target="_blank" rel="noopener">Instagram: @still_rodixzz</a>
+      </div>
+    </section>
+
+    <footer>
+      Built for Zero Hosting Cost (Day 5 AI Sikhna) • KT Vlogs &amp; AI
+    </footer>
+  </div>
+
+  <script>
+    function buildPitch() {
+      const name = (document.getElementById("bizName").value || "my business").trim();
+      const goal = document.getElementById("bizGoal").value;
+      const msg = `Hi Kaoshal! I saw your KT Vlogs & AI portfolio. Please make a free 60-sec ${goal} demo for ${name}.`;
+      const out = document.getElementById("pitchOut");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      out.innerHTML = `<strong>Copied to clipboard — send this on Instagram (@still_rodixzz):</strong><br>${msg}`;
+      out.classList.add("show");
+    }
+  </script>
+</body>
+</html>
